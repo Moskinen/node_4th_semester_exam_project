@@ -1,11 +1,8 @@
 <script>
   // JavaScript here
-
+  import Front from "./views/front.svelte";
 </script>
-
-<style>
-  /* CSS Here */
-</style>
 
 
 <!-- HTML HERE -->
+ <Front />
