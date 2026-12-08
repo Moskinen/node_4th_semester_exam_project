@@ -8,9 +8,8 @@ Forside med login / sign up
     import NavBar from "../components/NavBar.svelte";
     import Button from "../components/Button.svelte";
 
-    async function login(username, password) {
-        const res = fetch('/auth/')
-    }
+    import Login from "./login.svelte";
+    let page = $state(location.hash);
 
     function signup() {}
 </script>
@@ -18,7 +17,13 @@ Forside med login / sign up
 <!-- HTML HERE -->
 <NavBar />
 
-<div class="purple-bg" >
-    <Button onclick={login}>Login</Button>
-    <Button onclick={signup}>Sign up</Button>
+<div class="purple-bg">
+    {#if page === "#login"}
+        <Login />
+    {:else if page === "#signup"}
+        <!-- <Signup /> -->
+    {:else}
+        <Button onclick={() => (location.hash = "login")}>Log in</Button>
+        <Button onclick={() => (location.hash = "signup")}>Sign up</Button>
+    {/if}
 </div>

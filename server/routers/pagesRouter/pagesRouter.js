@@ -1,5 +1,3 @@
-import { frontpagePage, aboutPage, contactPage } from '..pages.js'
-
 import { Router } from 'express'
 
 const router = Router()

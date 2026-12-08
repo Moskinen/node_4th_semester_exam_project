@@ -1,5 +1,3 @@
-import { } from '..fetchPuzzles.js'
-
 import { Router } from 'express'
 
 const router = Router()

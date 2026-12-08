@@ -1,7 +1,5 @@
-import {} from '..fetchPuzzles.js'
-
 import { Router } from 'express'
-import { fetchPuzzle } from '../../util/fetchPuzzles'
+import { getRandomPuzzle } from '../../util/fetchPuzzle.js'
 
 const router = Router()
 

@@ -1,4 +1,5 @@
 import db from "./connection.js"
+import { hashPassword } from "../util/passwordUtil.js"
 
 const createMode = process.argv.includes('--create-database')
 
@@ -11,11 +12,10 @@ db.exec(
 `CREATE TABLE IF NOT EXISTS users (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     username TEXT UNIQUE NOT NULL,
-    password_hash TEXT NOT NULL
+    password TEXT NOT NULL
     );
     
 CREATE TABLE IF NOT EXISTS games (
- CREATE TABLE IF NOT EXISTS matches (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     puzzle_date TEXT NOT NULL,
     player1_id INTEGER NOT NULL REFERENCES users(id),
@@ -25,3 +25,7 @@ CREATE TABLE IF NOT EXISTS games (
   );
 `)
 
+if (createMode){
+    db.prepare("INSERT INTO users (username, password) VALUES (?, ?)")
+        .run('user1', await hashPassword('bingbong'))
+}

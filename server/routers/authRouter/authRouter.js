@@ -1,5 +1,5 @@
 import { Router } from 'express'
-import db from '../database/connection.js'
+import db from '../../database/connection.js'
 import { comparePassword } from '../../util/passwordUtil.js'
 
 const router = Router()

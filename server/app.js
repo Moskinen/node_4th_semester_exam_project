@@ -15,11 +15,11 @@ import session from 'express-session'
    cookie: { secure: false }
  }))
 
-import pageRouter from './routers/pageRouter/pageRouter.js'
+import pagesRouter from './routers/pagesRouter/pagesRouter.js'
 import authRouter from './routers/authRouter/authRouter.js'
 import gamesRouter from './routers/gamesRouter/gamesRouter.js'
 import puzzlesRouter from './routers/puzzlesRouter/puzzlesRouter.js'
-app.use('/', pageRouter)
+app.use('/', pagesRouter)
 app.use('/api/auth', authRouter)
 app.use('/api/puzzles', puzzlesRouter)
 app.use('/api/games', gamesRouter)
