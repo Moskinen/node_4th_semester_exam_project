@@ -24,13 +24,13 @@
             console.log("Whomp whomp", error);
         }
     }
-
-    function signup() {}
 </script>
 
 <!-- HTML HERE -->
-<NavBar />
+<NavBar/>
 
-<div class="purple-bg">
-    <Button onclick={login}>Login</Button>
-</div>
+ <form>
+    <input bind:value={username} placeholder="Username"/>
+    <input bind:value={password} placeholder="Password"/>
+    <Button onclick={() => login}>Log in</Button>
+ </form>
