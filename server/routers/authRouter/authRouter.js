@@ -4,7 +4,7 @@ import { comparePassword } from '../../util/passwordUtil.js'
 
 const router = Router()
 
-router.post('/auth/login', async (req, res) => {
+router.post('/login', async (req, res) => {
     const { username, password } = req.body
     const user = db.prepare("SELECT * FROM users WHERE username = ?").get(username)
 
@@ -16,7 +16,7 @@ router.post('/auth/login', async (req, res) => {
     res.send({ username: user.username })
 })
 
-router.post('/auth/logout', (req, res) => {
+router.post('/logout', (req, res) => {
     req.session.destroy(() => res.send({ message: "Logged out"}))
 })
 

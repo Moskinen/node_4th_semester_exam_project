@@ -1,3 +1,4 @@
+import 'dotenv/config'
 import express from 'express'
 const app = express()
 
@@ -20,7 +21,7 @@ import authRouter from './routers/authRouter/authRouter.js'
 import gamesRouter from './routers/gamesRouter/gamesRouter.js'
 import puzzlesRouter from './routers/puzzlesRouter/puzzlesRouter.js'
 app.use('/', pagesRouter)
-app.use('/api/auth', authRouter)
+app.use('/auth', authRouter)
 app.use('/api/puzzles', puzzlesRouter)
 app.use('/api/games', gamesRouter)
 
